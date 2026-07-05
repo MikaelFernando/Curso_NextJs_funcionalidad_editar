@@ -1,26 +1,57 @@
 "use client";
 import Button from "../ui/components/Button";
 import ProductCard from "../ui/components/ProductCard";
-import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="p-8">
-      <Link href="/about" className="text-blue-600 underline">
-        Ir a la página Sobre Nosotros
-      </Link>
+    <div className="min-h-screen bg-white">
+      <div className="max-w-6xl mx-auto px-6 py-20">
+        {/* Eyebrow */}
+        <div className="flex justify-center">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-50 text-violet-700 text-xs font-semibold tracking-wide uppercase">
+            Desarrollando un sistema con Next.js
+          </span>
+        </div>
 
-      <h1>Bienvenidos a su primera clase con Nextjs</h1>
-      <p>Este es un simple ejemplo de una página en Next.js</p>
+        {/* Hero */}
+        <div className="mt-8 text-center max-w-2xl mx-auto">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900">
+            Bienvenido a la clase con{" "}
+            <span className="bg-linear-to-r from-violet-600 to-indigo-500 bg-clip-text text-transparent">
+              Next.js
+            </span>
+          </h1>
+          <p className="mt-5 text-lg text-slate-500 leading-relaxed">
+            Este es un ejemplo simple de una página construida con Next.js,
+            pensado para explorar componentes, estilos y buenas prácticas.
+          </p>
 
-      <Button onClick={() => alert("¡Botón clickeado!")}>Haz clic aquí</Button>
+          <div className="mt-8 flex justify-center">
+            <Button onClick={() => alert("¡Botón clickeado!")}>
+              Haz clic aquí
+            </Button>
+          </div>
+        </div>
 
-      <ProductCard
-        title="Producto de ejemplo"
-        price={19.99}
-        image="https://cdn.thewirecutter.com/wp-content/media/2024/07/laptopstopicpage-2048px-3685-2x1-1.jpg?width=2048&quality=75&crop=2:1&auto=webp"
-        descripction="Este es un producto de ejemplo para mostrar cómo se ve un ProductCard."
-      />
+        {/* Products */}
+        <div className="mt-24">
+          <h2 className="text-2xl font-bold text-slate-900 text-center">
+            Productos destacados
+          </h2>
+          <p className="mt-2 text-slate-500 text-center">
+            Un vistazo a cómo luce nuestro componente ProductCard.
+          </p>
+
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <ProductCard
+              title="Producto de ejemplo"
+              price={19.99}
+              image="https://cdn.thewirecutter.com/wp-content/media/2024/07/laptopstopicpage-2048px-3685-2x1-1.jpg?width=2048&quality=75&crop=2:1&auto=webp"
+              descripction="Este es un producto de ejemplo para mostrar cómo se ve un ProductCard."
+            />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
