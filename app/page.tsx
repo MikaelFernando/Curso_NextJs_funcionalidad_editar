@@ -1,8 +1,15 @@
 "use client";
+import { useEffect } from "react";
 import Button from "../ui/components/Button";
 import ProductCard from "../ui/components/ProductCard";
 
 export default function Home() {
+  useEffect(() => {
+    // This code will run on the client side after the component mounts
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then((response) => response.json())
+      .then((data) => console.log(data));
+  }, []);
   return (
     <div className="min-h-screen bg-white">
       <div className="max-w-6xl mx-auto px-6 py-20">
@@ -47,7 +54,7 @@ export default function Home() {
               title="Producto de ejemplo"
               price={19.99}
               image="https://cdn.thewirecutter.com/wp-content/media/2024/07/laptopstopicpage-2048px-3685-2x1-1.jpg?width=2048&quality=75&crop=2:1&auto=webp"
-              descripction="Este es un producto de ejemplo para mostrar cómo se ve un ProductCard."
+              description="Este es un producto de ejemplo para mostrar cómo se ve un ProductCard."
             />
           </div>
         </div>
