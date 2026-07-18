@@ -1,5 +1,4 @@
 import Image from "next/image";
-import ProductModal from "./ProductModal";
 
 type ProductCardProps = {
   title: string;
@@ -8,6 +7,7 @@ type ProductCardProps = {
   description: string;
   rating?: number; // Optional property for rating
   category?: string; // Propiedad opcional para la categoría
+  actions?: React.ReactNode; // Propiedad opcional para acciones adicionales
 };
 
 export default function ProductCard({
@@ -17,15 +17,16 @@ export default function ProductCard({
   description,
   rating,
   category,
+  actions,
 }: ProductCardProps) {
   return (
-    <div className="flex h-full w-72 flex-col overflow-hidden rounded-2xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+    <div className="flex h-full w-85 flex-col overflow-hidden rounded-2xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
       <Image
         width={50}
         height={50}
         src={image}
         alt={title}
-        className="h-48 w-full object-cover"
+        className="h-50 w-full object-contain"
       />
       <div className="flex flex-1 flex-col p-4">
         <div className="space-y-3">
@@ -52,10 +53,10 @@ export default function ProductCard({
           <p className="text-lg font-bold text-slate-900">
             ${price.toFixed(2)}
           </p>
-          <div className="mt-4">
-            <ProductModal title={title} description={description} />
-          </div>
         </div>
+      </div>
+      <div className="flex justify-end gap-2 border-t border-slate-100 px-4 py-4">
+        {actions}
       </div>
     </div>
   );

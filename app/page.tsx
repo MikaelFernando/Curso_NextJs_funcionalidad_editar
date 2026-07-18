@@ -1,7 +1,8 @@
 "use client";
 import { useEffect } from "react";
-import Button from "../ui/components/Button";
 import ProductCard from "./productos/components/ProductCard";
+import Banner from "@/ui/components/Banner";
+import CartBubble from "@/ui/components/CartBubble";
 
 export default function Home() {
   useEffect(() => {
@@ -12,34 +13,8 @@ export default function Home() {
   }, []);
   return (
     <div className="min-h-screen bg-white">
+      <Banner />
       <div className="max-w-6xl mx-auto px-6 py-20">
-        {/* Eyebrow */}
-        <div className="flex justify-center">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-50 text-violet-700 text-xs font-semibold tracking-wide uppercase">
-            Desarrollando un sistema con Next.js
-          </span>
-        </div>
-
-        {/* Hero */}
-        <div className="mt-8 text-center max-w-2xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900">
-            Bienvenido a la clase con{" "}
-            <span className="bg-linear-to-r from-violet-600 to-indigo-500 bg-clip-text text-transparent">
-              Next.js
-            </span>
-          </h1>
-          <p className="mt-5 text-lg text-slate-500 leading-relaxed">
-            Este es un ejemplo simple de una página construida con Next.js,
-            pensado para explorar componentes, estilos y buenas prácticas.
-          </p>
-
-          <div className="mt-8 flex justify-center">
-            <Button onClick={() => alert("¡Botón clickeado!")}>
-              Haz clic aquí
-            </Button>
-          </div>
-        </div>
-
         {/* Products */}
         <div className="mt-24">
           <h2 className="text-2xl font-bold text-slate-900 text-center">
@@ -59,6 +34,7 @@ export default function Home() {
           </div>
         </div>
       </div>
+      <CartBubble />
     </div>
   );
 }
