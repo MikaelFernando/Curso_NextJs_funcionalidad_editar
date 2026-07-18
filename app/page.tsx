@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import Button from "../ui/components/Button";
-import ProductCard from "../ui/components/ProductCard";
+import ProductCard from "./productos/components/ProductCard";
 
 export default function Home() {
   useEffect(() => {
