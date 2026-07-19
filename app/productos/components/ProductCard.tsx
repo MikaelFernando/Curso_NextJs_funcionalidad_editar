@@ -50,9 +50,7 @@ export default function ProductCard({
         </div>
 
         <div className="mt-auto pt-6">
-          <p className="text-lg font-bold text-slate-900">
-            ${price.toFixed(2)}
-          </p>
+          <p className="text-lg font-bold text-slate-900">${price}</p>
         </div>
       </div>
       <div className="flex justify-end gap-2 border-t border-slate-100 px-4 py-4">
