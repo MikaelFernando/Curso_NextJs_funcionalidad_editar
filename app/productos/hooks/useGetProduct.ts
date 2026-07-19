@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Product } from "../interfaces/getproduct.interface";
-import { getProducts } from "../service/getproduct.service";
+import { getProducts } from "../service/product.service";
 
 export function useGetProduct() {
   const [products, setProducts] = useState<Product[]>([]);

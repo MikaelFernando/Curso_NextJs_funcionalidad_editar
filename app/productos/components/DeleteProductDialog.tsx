@@ -1,5 +1,6 @@
 "use client";
-
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import useDeleteProduct from "../hooks/useDeleteProduct";
 import DialogComponent from "@/ui/components/Dialog";
 
 type Props = {
@@ -13,6 +14,16 @@ export default function DeleteProductModal({
   productId,
   onDelete,
 }: Props) {
+  const { removeProduct, loading, error } = useDeleteProduct();
+
+  const handleDelete = async () => {
+    try {
+      await removeProduct(productId);
+      onDelete(productId);
+    } catch {
+      // El error se maneja desde el hook
+    }
+  };
   return (
     <DialogComponent
       trigger={trigger}
@@ -21,16 +32,20 @@ export default function DeleteProductModal({
       size="sm"
       footer={
         <>
-          <button className="px-4 py-2 border rounded">Cancelar</button>
+          <DialogPrimitive.Close asChild>
+            <button className="px-4 py-2 border rounded">Cancelar</button>
+          </DialogPrimitive.Close>
           <button
             className="px-4 py-2 bg-red-500 text-white rounded"
-            onClick={() => onDelete(productId)}
+            onClick={handleDelete}
+            disabled={loading}
           >
-            Eliminar
+            {loading ? "Eliminando..." : "Eliminar"}
           </button>
         </>
       }
     >
+      {error && <p className="text-sm text-red-500">{error}</p>}
       <p>Esta acción no se puede deshacer.</p>
     </DialogComponent>
   );
