@@ -30,3 +30,24 @@ export interface DeleteProductResponse {
   image: string;
   rating: Rating;
 }
+
+// para actualizar
+export interface UpdateProductRequest {
+  title?: string;
+  price?: number;
+  description?: string;
+  category?: string;
+  image?: string;
+  rating?: Rating;
+}
+
+// respuesta del UPDATE
+export interface UpdateProductResponse {
+  id: number;
+  title: string;
+  price: number;
+  description: string;
+  category: string;
+  image: string;
+  rating: Rating;
+}

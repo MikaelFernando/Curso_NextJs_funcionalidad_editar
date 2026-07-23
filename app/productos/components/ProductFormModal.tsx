@@ -1,16 +1,36 @@
 import DialogComponent from "@/ui/components/Dialog";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import usePostProduct from "../hooks/usePostProduct";
 import { PostProductRequest } from "../interfaces/product.interface";
 import { safeParse } from "valibot";
 import { productSchema } from "../validations/product.schema";
 
+import useUpdateProduct from "../hooks/useUpdateProduct";
+import { Product } from "../interfaces/getproduct.interface";
+
 type Props = {
   trigger: React.ReactNode;
-  product?: PostProductRequest;
+  // product?: PostProductRequest;
+  product?: Product;
+  onSuccess?: () => void;
 };
-export default function ProductFormModal({ trigger, product }: Props) {
-  const { createProduct, loading, error } = usePostProduct();
+export default function ProductFormModal({
+  trigger,
+  product,
+  onSuccess,
+}: Props) {
+  // const { createProduct, loading, error } = usePostProduct();
+  const {
+    createProduct,
+    loading: createLoading,
+    error: createError,
+  } = usePostProduct();
+  const {
+    updateProductById,
+    loading: updateLoading,
+    error: updateError,
+  } = useUpdateProduct();
+
   const [title, setTitle] = useState(product?.title || "");
   const [description, setDescription] = useState(product?.description || "");
   const [price, setPrice] = useState(product?.price || 0);
@@ -18,12 +38,46 @@ export default function ProductFormModal({ trigger, product }: Props) {
   const [image, setImage] = useState(product?.image || "");
   const [rate, setRate] = useState(product?.rating?.rate || 0);
   const [count, setCount] = useState(product?.rating?.count || 0);
+  const [open, setOpen] = useState(false);
+
+  const loading = createLoading || updateLoading;
+  const error = createError || updateError;
+  const isEditing = !!product;
+  // para cargar los datos
+  useEffect(() => {
+    if (product && open) {
+      setTitle(product.title || "");
+      setDescription(product.description || "");
+      setPrice(
+        typeof product.price === "string"
+          ? parseFloat(product.price)
+          : product.price,
+      );
+      setCategory(product.category || "");
+      setImage(product.image || "");
+      setRate(product.rating?.rate || 0);
+      setCount(product.rating?.count || 0);
+    }
+  }, [product, open]);
+
+  const handleClose = () => {
+    setOpen(false);
+    if (!isEditing) {
+      setTitle("");
+      setDescription("");
+      setPrice(0);
+      setCategory("");
+      setImage("");
+      setRate(0);
+      setCount(0);
+    }
+  };
 
   const handleSubmit = async () => {
     const payload: PostProductRequest = {
       title,
       description,
-      price,
+      price: Number(price),
       category,
       image,
       rating: {
@@ -31,28 +85,42 @@ export default function ProductFormModal({ trigger, product }: Props) {
         count,
       },
     };
-    const result = safeParse(productSchema, payload);
-    if (!result.success) {
-      const firstError = result.issues[0]?.message;
-      alert(firstError);
-      return;
-    }
+
     try {
-      await createProduct(payload);
+      if (isEditing && product?.id) {
+        // editar
+        await updateProductById(product.id, payload);
+        console.log(`Producto ${product.id} actualizado`);
+      } else {
+        // crear
+        await createProduct(payload);
+        console.log("Producto creado");
+      }
+
+      setOpen(false);
+      if (onSuccess) onSuccess();
     } catch {
-      // El estado de error se maneja desde el hook
+      // El error ya está en el estado
     }
   };
 
   return (
     <DialogComponent
+      open={open}
+      onOpenChange={(isOpen: boolean) => {
+        setOpen(isOpen);
+        if (!isOpen) handleClose();
+      }}
       trigger={trigger}
       title={product ? "Editar Producto" : "Agregar Producto"}
       description="Completa la información del producto"
       size="lg"
       footer={
         <div className="flex gap-3">
-          <button className=" px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-100 transition">
+          <button
+            onClick={handleClose}
+            className="text-black px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-100 transition"
+          >
             Cancelar
           </button>
           <button
@@ -101,7 +169,7 @@ export default function ProductFormModal({ trigger, product }: Props) {
           <input
             type="number"
             value={price}
-            onChange={(e) => setPrice(Number(e.target.value))}
+            onChange={(e) => setPrice(parseFloat(e.target.value) || 0)}
             className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:ring-4 focus:ring-slate-200"
           />
         </div>

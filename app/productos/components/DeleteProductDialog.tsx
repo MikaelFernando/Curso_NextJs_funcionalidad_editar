@@ -1,4 +1,5 @@
 "use client";
+
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import useDeleteProduct from "../hooks/useDeleteProduct";
 import DialogComponent from "@/ui/components/Dialog";
@@ -6,6 +7,7 @@ import DialogComponent from "@/ui/components/Dialog";
 type Props = {
   trigger: React.ReactNode;
   productId: number;
+  productTitle?: string;
   onDelete: (id: number) => void;
 };
 
@@ -33,7 +35,9 @@ export default function DeleteProductModal({
       footer={
         <>
           <DialogPrimitive.Close asChild>
-            <button className="px-4 py-2 border rounded">Cancelar</button>
+            <button className="text-black px-4 py-2 border rounded">
+              Cancelar
+            </button>
           </DialogPrimitive.Close>
           <button
             className="px-4 py-2 bg-red-500 text-white rounded"
@@ -46,7 +50,7 @@ export default function DeleteProductModal({
       }
     >
       {error && <p className="text-sm text-red-500">{error}</p>}
-      <p>Esta acción no se puede deshacer.</p>
+      <p className="text-black">Esta acción no se puede deshacer.</p>
     </DialogComponent>
   );
 }

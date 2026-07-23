@@ -1,6 +1,7 @@
 "use client";
 import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
+import { useState } from "react";
 
 type DialogProps = {
   trigger: React.ReactNode;
@@ -12,6 +13,8 @@ type DialogProps = {
   footer?: React.ReactNode;
 
   size?: "sm" | "md" | "lg";
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
 export default function DialogComponent({
@@ -22,7 +25,20 @@ export default function DialogComponent({
   image,
   footer,
   size = "md",
+  open: externalOpen,
+  onOpenChange,
 }: DialogProps) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isOpen = externalOpen !== undefined ? externalOpen : internalOpen;
+
+  const setOpen = (value: boolean) => {
+    if (onOpenChange) {
+      onOpenChange(value); // Notificar al padre
+    } else {
+      setInternalOpen(value); // Usar estado interno
+    }
+  };
+
   const sizes = {
     sm: "w-[min(92vw,22rem)] h-[min(82vh,28rem)]",
     md: "w-[min(92vw,28rem)] h-[min(84vh,34rem)]",
@@ -35,7 +51,12 @@ export default function DialogComponent({
     lg: "h-64",
   };
   return (
-    <Dialog.Root>
+    <Dialog.Root
+      open={isOpen}
+      onOpenChange={(isOpen: boolean) => {
+        setOpen(isOpen);
+      }}
+    >
       <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm" />

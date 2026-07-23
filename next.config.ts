@@ -1,11 +1,13 @@
+// next.config.ts
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    domains: [
-      "fakestoreapi.com",
-      "images.unsplash.com",
-      "cdn.thewirecutter.com",
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "**", // Permite TODOS los dominios (solución rápida)
+      },
     ],
   },
 };

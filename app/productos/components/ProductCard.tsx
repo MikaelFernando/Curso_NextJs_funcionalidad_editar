@@ -5,9 +5,9 @@ type ProductCardProps = {
   price: number;
   image: string;
   description: string;
-  rating?: number; // Optional property for rating
-  category?: string; // Propiedad opcional para la categoría
-  actions?: React.ReactNode; // Propiedad opcional para acciones adicionales
+  rating?: number; // propiedad opcional para rating
+  category?: string; // propiedad opcional para la categoría
+  actions?: React.ReactNode; // propiedad opcional para acciones adicionales
 };
 
 export default function ProductCard({
@@ -27,6 +27,7 @@ export default function ProductCard({
         src={image}
         alt={title}
         className="h-50 w-full object-contain"
+        loading="eager"
       />
       <div className="flex flex-1 flex-col p-4">
         <div className="space-y-3">
